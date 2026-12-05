@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>studybloom</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, hand-made notebook feel, not a template
+   IDEA a study notebook page: doodle buddy in the corner, a to-do list you tick, a small calendar
+   PICTURE original line-doodle mascots (black line, primary red/blue/yellow accents) + the checklist itself
+   COLOUR paper #fbfaf5, ink #1b1b1b, red #e5402f, blue #2f6fe0, yellow #f5c518
+   TYPE Mali (handwritten Thai) for headings, Noto Sans Thai Looped for text
+   LAYOUT laptop: checklist column left (wide), calendar + timer right; phone: buddy line, today, all topics, calendar */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#161614);--ink:light-dark(#1b1b1b,#f1efe8);--soft:light-dark(#77746b,#a29f95);--line:light-dark(#e6e3d8,#33322d);--hov:light-dark(#f3f1e8,#201f1c);--r:#e5402f;--b:#2f6fe0;--y:#f5c518;--paper:light-dark(#fff,#1d1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hand{font-family:Mali,cursive;font-weight:600;line-height:1.25}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;align-items:center;gap:12px;padding-block:16px;border-bottom:2px solid var(--ink)}
+.logo{font:700 26px Mali;cursor:pointer;display:flex;align-items:center;gap:6px}
+.logo span{color:var(--r)}.logo{letter-spacing:-.01em}.logo::before{content:"✿";color:var(--r);font-size:.8em;margin-right:2px}
+.me{margin-left:auto;display:flex;align-items:center;gap:4px;border:0;background:none;cursor:pointer;font-family:Mali;font-weight:600}
+.me svg{width:42px;height:42px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 18px;cursor:pointer;font:600 16px Mali;white-space:nowrap}
+.btn.alt{background:none;color:var(--ink)}.btn.sm{padding:4px 12px;font-size:14px;border-radius:10px}
+.btn:active{transform:translateY(1px)}
+/* login */
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:40px 60px;align-items:start}
+.login h1{font-size:clamp(40px,6vw,60px);margin:0 0 8px}
+.login .lead{font-size:18px;color:var(--soft);margin:0 0 20px;max-width:26em}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.crew svg{width:100%;height:auto;max-width:90px}.crew small{display:block;font:400 12px 'Noto Sans Thai Looped';color:var(--soft)}
+.form{border:2px solid var(--ink);border-radius:18px;padding:22px;background:var(--paper)}
+label.l{display:block;font:600 16px Mali;margin:14px 0 6px}label.l:first-child{margin-top:0}
+input[type=text],input[type=date],input[type=number],input[type=time]{font:inherit;font-size:17px;width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);outline:none}
+input:focus{border-color:var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pick button{border:2px solid transparent;background:none;border-radius:14px;padding:4px;cursor:pointer;font:500 13px Mali}
+.pick button.on{border-color:var(--ink);background:var(--hov)}.pick svg{width:100%;height:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{border:2px solid var(--line);background:none;border-radius:99px;padding:4px 12px;cursor:pointer;font-size:15px}.tg.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:0;font-size:15px}
+/* app */
+.hello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding-block:22px 8px}
+.hello svg{width:110px;height:110px;cursor:pointer}
+.hello h1{margin:0;font-size:clamp(28px,4vw,38px)}
+.hello p{margin:2px 0 0;font-size:17px}
+.hello b{font-family:Mali;font-size:1.15em}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px;color:var(--soft);font-size:15px}
+.nums b{color:var(--ink);font:700 22px Mali;margin-right:4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;padding-block:14px 40px;align-items:start}
+.sec{margin-bottom:26px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:6px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:24px}.sh span{color:var(--soft);font-size:15px}
+.prog{height:10px;border:2px solid var(--ink);border-radius:9px;overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:var(--y);transition:width .4s}
+.todo{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px dashed var(--line);cursor:pointer;border-radius:6px}
+.todo:hover{background:var(--hov)}
+.todo input{appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;margin:0;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.todo input:checked{background:var(--r);border-color:var(--r)}
+.todo input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo .t small{color:var(--soft);font-size:13px;margin-left:6px}
+.todo .h{font-size:14px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.todo.done .t{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--r);text-decoration-thickness:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+details.sub{border-bottom:1px solid var(--line)}
+details.sub summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 6px}
+details.sub summary::-webkit-details-marker{display:none}
+details.sub summary h3{margin:0;font-size:19px}
+details.sub summary h3::before{content:"▸ ";font-size:14px;color:var(--soft)}
+details.sub[open] summary h3::before{content:"▾ "}
+details.sub summary span{color:var(--soft);font-size:14px;white-space:nowrap}
+details.sub .in{padding:0 0 10px 18px}
+.mini{height:6px;background:var(--line);border-radius:6px;overflow:hidden;grid-column:1/-1}.mini i{display:block;height:100%}
+.side{position:sticky;top:16px}
+.qt{font:600 11px Mali;border:1.5px solid currentColor;border-radius:6px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.add{border:1.5px solid var(--line);background:none;border-radius:8px;padding:1px 8px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--ink)}.add:hover{border-color:var(--ink)}
+.sug{background:var(--hov);border-radius:14px;padding:10px 12px;margin-top:12px}.sug .todo{border-bottom-color:var(--line)}
+.focus{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px max(16px,4vw);text-align:center;overflow:auto}
+.focus .scene{width:min(660px,100%);height:auto;border:2px solid var(--ink);border-radius:22px;background:#fff6e8}
+.focus .big{font:700 clamp(56px,12vw,88px)/1 Mali;font-variant-numeric:tabular-nums}
+.focus p{margin:0;font-size:17px}
+.scene .bob{animation:wob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flip{0%,55%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-60px) rotate(180deg)}}
+.scene .flip{transform-box:fill-box;transform-origin:center;animation:flip 2.6s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-34px)}}
+.scene .steam path{animation:steam 2.4s ease-in-out infinite}.scene .steam path:nth-child(2){animation-delay:.8s}.scene .steam path:nth-child(3){animation-delay:1.6s}
+.subtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0 4px}
+.addf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}.addf input{padding:6px 10px;font-size:16px}.addf input[name=n]{flex:1 1 200px}.addf input[name=h]{width:80px}
+select{font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);color:var(--ink)}
+.tabs{display:flex;gap:4px;background:var(--hov);border-radius:12px;padding:3px}.tabs button{border:0;background:none;border-radius:9px;padding:4px 12px;cursor:pointer;font:600 14px Mali}.tabs button.on{background:var(--ink);color:var(--bg)}
+.dtot{font:700 clamp(34px,5vw,44px)/1.1 Mali;margin:12px 0 2px}
+.vbars{display:flex;align-items:flex-end;gap:4px;height:130px;margin:14px 0 4px}.vbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--soft);gap:3px;min-width:0}
+.vbars i{display:block;width:100%;max-width:30px;background:var(--b);border:2px solid var(--ink);border-radius:7px 7px 2px 2px}.vbars div.td{color:var(--ink);font-weight:600}.vbars div.td i{background:var(--y)}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:15px}.hb .bb{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.hb .bb i{display:block;height:100%}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:10px}
+.dl div{padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}.dl small{color:var(--soft)}
+@media(max-width:640px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.focus.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.scene .bob,.scene .flip,.scene .steam path{animation:none}}
+.cal{margin-bottom:22px}
+.calh{display:flex;justify-content:space-between;align-items:center}
+.calh button{border:0;background:none;font-size:20px;cursor:pointer;padding:2px 10px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin-top:6px;font-size:14px}
+.cg b{font-weight:500;color:var(--soft);font-size:12px}
+.cg button{border:0;background:none;aspect-ratio:1;border-radius:50%;cursor:pointer;position:relative;font-variant-numeric:tabular-nums}
+.cg button.dim{opacity:.35}.cg button.plan::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--b);left:50%;bottom:4px;transform:translateX(-50%)}
+.cg button.td{outline:2px solid var(--r);outline-offset:-3px;font-weight:700}.cg button.ex{background:var(--y);color:#1b1b1b;font-weight:700}.cg button.sel{background:var(--ink);color:var(--bg)}
+.dayl{font-size:15px}.dayl div{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.dayl time{color:var(--soft);font-variant-numeric:tabular-nums}
+.tmr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tmr .clk{font:700 40px/1 Mali;font-variant-numeric:tabular-nums;margin-right:auto}
+.modes{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.modes button{border:2px solid var(--line);background:none;border-radius:99px;padding:2px 10px;cursor:pointer;font-size:14px}.modes button.on{border-color:var(--ink)}
+.modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20;padding:16px}
+.modal>div{background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.foot{color:var(--soft);font-size:13px;padding-bottom:30px}
+.confetti{position:fixed;pointer-events:none;inset:0;z-index:30}
+@keyframes wob{50%{transform:rotate(-4deg)}}.wob{animation:wob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@media(max-width:860px){.cols,.login{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.hello svg{width:80px;height:80px}.nums{gap:16px}.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.f2{grid-template-columns:minmax(0,1fr)}.crew svg{width:70px;height:70px}}
+@media(prefers-reduced-motion:reduce){.wob{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+{
+const C={r:'#e5402f',b:'#2f6fe0',y:'#f5c518',k:'#1b1b1b',g:'#3a9d5d',o:'#f08a24',p:'#d94f9b',t:'#1f9aa0'};
+const S={
+tgat:{d:'2027-01-30',g:'tp',n:'TGAT',c:C.y,t:[['อังกฤษ: Vocab & Grammar',6],['อังกฤษ: Reading',6],['อังกฤษ: Conversation',4],['คิดเชิงเหตุผล: ภาษา',4],['คิดเชิงเหตุผล: ตัวเลข',5],['คิดเชิงเหตุผล: มิติสัมพันธ์',4],['คิดเชิงเหตุผล: ตรรกะ',4],['สมรรถนะการทำงาน',4]]},
+ tpat1:{d:'2027-02-13',g:'tp',n:'TPAT1 กสพท',c:C.r,t:[['เชาวน์ปัญญา',8],['จริยธรรมทางการแพทย์',6],['ความคิดเชื่อมโยง',6]]},
+ tpat2:{d:'2027-01-31',g:'tp',n:'TPAT2 ศิลปกรรม',c:C.o,t:[['ความรู้ศิลปะทั่วไป',6],['องค์ประกอบศิลป์',5],['ประวัติศาสตร์ศิลป์',5],['ฝึกปฏิบัติตามแขนงที่เลือก',8]]},
+ tpat3:{d:'2027-01-30',g:'tp',n:'TPAT3 วิทย์ เทคโน วิศวะ',c:C.b,t:[['คณิตพื้นฐานสำหรับวิศวะ',7],['ฟิสิกส์พื้นฐาน',7],['เคมีพื้นฐาน',5],['มิติสัมพันธ์และเชาวน์',5],['ความรู้ทั่วไปด้านเทคโนโลยีและวิศวกรรม',5]]},
+ tpat4:{d:'2027-02-01',g:'tp',n:'TPAT4 สถาปัตย์',c:C.t,t:[['ความรู้ทั่วไปทางสถาปัตย์',5],['ทัศนภาพและมิติสัมพันธ์',6],['ดรอว์อิ้งและออกแบบ',9]]},
+ tpat5:{d:'2027-01-31',g:'tp',n:'TPAT5 ครุศาสตร์',c:C.g,t:[['ความเป็นครู',6],['เชาวน์ความถนัดทางครู',6]]},
+math1:{d:'2027-03-14',g:'al',n:'คณิตประยุกต์ 1',c:C.b,t:[['เซตและตรรกศาสตร์',5],['จำนวนจริงและพหุนาม',6],['ฟังก์ชัน',6],['เอกซ์โพเนนเชียลและลอการิทึม',6],['ตรีโกณมิติ',9],['เมทริกซ์',5],['เวกเตอร์',6],['จำนวนเชิงซ้อน',5],['ลำดับและอนุกรม',6],['แคลคูลัสเบื้องต้น',9],['หลักการนับและความน่าจะเป็น',7],['สถิติ',6],['เรขาคณิตวิเคราะห์',6]]},
+ math2:{d:'2027-03-15',g:'al',n:'คณิตประยุกต์ 2',c:C.p,t:[['เซตและตรรกศาสตร์',4],['จำนวนจริง',5],['ฟังก์ชันและกราฟ',5],['เลขยกกำลังและลอการิทึม',4],['ลำดับและอนุกรม',5],['ดอกเบี้ยและการเงิน',3],['ความน่าจะเป็น',5],['สถิติ',5]]},
+ sci:{d:'2027-03-15',g:'al',n:'วิทยาศาสตร์ประยุกต์',c:C.g,t:[['ฟิสิกส์พื้นฐาน',7],['เคมีพื้นฐาน',7],['ชีววิทยาพื้นฐาน',7],['โลกและอวกาศ',5]]},
+phy:{d:'2027-03-13',g:'al',n:'ฟิสิกส์',c:C.r,t:[['การเคลื่อนที่แนวตรง',5],['แรงและกฎการเคลื่อนที่',6],['งานและพลังงาน',5],['โมเมนตัมและการชน',5],['การเคลื่อนที่แบบต่างๆ',6],['คลื่นและเสียง',6],['แสง',5],['ไฟฟ้าสถิต',5],['ไฟฟ้ากระแส',6],['แม่เหล็กไฟฟ้า',6],['ความร้อน แก๊ส ของไหล',6],['อะตอมและนิวเคลียร์',5]]},
+chem:{d:'2027-03-14',g:'al',n:'เคมี',c:C.g,t:[['อะตอมและตารางธาตุ',5],['พันธะเคมี',6],['โมลและสูตรเคมี',6],['ปริมาณสารสัมพันธ์',6],['แก๊ส',4],['อัตราการเกิดปฏิกิริยา',4],['สมดุลเคมี',5],['กรด-เบส',6],['ไฟฟ้าเคมี',5],['เคมีอินทรีย์',7],['พอลิเมอร์',3]]},
+bio:{d:'2027-03-13',g:'al',n:'ชีวะ',c:C.o,t:[['เซลล์',6],['พันธุศาสตร์',7],['วิวัฒนาการ',4],['พืช',7],['ร่างกายมนุษย์',9],['นิเวศวิทยา',4]]},
+thai:{d:'2027-03-13',g:'al',n:'ภาษาไทย',c:C.t,t:[['หลักภาษา',6],['การใช้ภาษา',5],['การอ่านจับใจความ',5],['วรรณคดี',5]]},
+soc:{d:'2027-03-13',g:'al',n:'สังคม',c:C.k,t:[['ศาสนา',6],['หน้าที่พลเมือง',5],['เศรษฐศาสตร์',5],['ประวัติศาสตร์',6],['ภูมิศาสตร์',5]]},
+eng:{d:'2027-03-14',g:'al',n:'อังกฤษ',c:C.p,t:[['Vocabulary',6],['Grammar',6],['Reading',7],['Conversation',4]]},
+ lang:{d:'2027-03-15',g:'al',n:'ภาษาต่างประเทศอื่น',c:C.o,t:[['คำศัพท์',6],['ไวยากรณ์',6],['การอ่าน',6],['บทสนทนา',4]]}
+};
+const KD=[['2026-12-07','2027-02-01','พิมพ์บัตรที่นั่งสอบ TGAT/TPAT 2–5'],['2027-01-14','2027-01-20','สมัครสอบ A-Level'],['2027-02-15','2027-03-15','พิมพ์บัตรที่นั่งสอบ A-Level'],['2027-02-28','2027-02-28','ประกาศผล TGAT/TPAT 2–5'],['2027-04-20','2027-04-20','ประกาศผล A-Level']];
+// original doodle buddies: black line, one primary colour each
+const L='stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+const face=(x,y,happy)=>`<circle cx="${x-14}" cy="${y}" r="4" fill="#1b1b1b"/><circle cx="${x+14}" cy="${y}" r="4" fill="#1b1b1b"/><ellipse cx="${x-26}" cy="${y+12}" rx="8" ry="5" fill="#f7a8a8" opacity=".7"/><ellipse cx="${x+26}" cy="${y+12}" rx="8" ry="5" fill="#f7a8a8" opacity=".7"/>${happy?`<path d="M${x-8} ${y+12}q8 9 16 0" fill="none" ${L}/>`:`<path d="M${x-5} ${y+14}h10" fill="none" ${L}/>`}`;
+const M={
+ kid:{n:'น้องหมวกแดง',d:h=>`<path d="M52 196c4-34 22-50 48-50s44 16 48 50" fill="#fff" ${L}/><path d="M88 150l12 12 12-12" fill="none" ${L}/><circle cx="100" cy="100" r="44" fill="#fff" ${L}/><path d="M56 92c0-30 20-46 44-46s44 16 44 46z" fill="${C.r}" ${L}/><path d="M54 92h92" ${L}/><circle cx="100" cy="40" r="9" fill="${C.r}" ${L}/>${face(100,112,h)}`},
+ rice:{n:'ข้าวปั้น',d:h=>`<path d="M100 38c14 0 22 12 34 34s34 52 22 74-34 26-56 26-44-4-56-26 10-52 22-74 20-34 34-34z" fill="#fff" ${L}/><rect x="70" y="140" width="60" height="38" rx="6" fill="#1b1b1b"/><path d="M96 26l4-10M112 30l8-8M84 30l-6-8" stroke="${C.y}" stroke-width="4" stroke-linecap="round"/>${face(100,108,h)}`},
+ bluey:{n:'ฟ้าใส',d:h=>`<path d="M48 196c2-36 24-54 52-54s50 18 52 54" fill="${C.b}" ${L}/><circle cx="100" cy="100" r="46" fill="#fff" ${L}/><path d="M54 104c-2-34 18-56 46-56s48 22 46 56c-8-14-18-24-30-26-4 10-20 16-36 12-10 2-20 8-26 14z" fill="${C.b}" ${L}/><circle cx="52" cy="112" r="10" fill="#fff" ${L}/><circle cx="148" cy="112" r="10" fill="#fff" ${L}/>${face(100,116,h)}`},
+ sun:{n:'ส้มจี๊ด',d:h=>`<path d="M100 18v14M70 26l7 12M130 26l-7 12M48 46l11 9M152 46l-11 9" stroke="${C.y}" stroke-width="5" stroke-linecap="round"/><path d="M60 196c2-22 16-34 40-34s38 12 40 34" fill="#fff" ${L}/><path d="M86 164l14 10 14-10" fill="${C.y}" ${L}/><circle cx="100" cy="106" r="50" fill="${C.y}" ${L}/><circle cx="100" cy="110" r="38" fill="#fff" stroke="none"/>${face(100,108,h)}`}
+};
+const kidBody=(c)=>`<path d="M52 196c4-34 22-50 48-50s44 16 48 50" fill="${c}" ${L}/><circle cx="100" cy="100" r="42" fill="#fff" ${L}/>`;
+const JOBS=[
+ ['หมอ',`${kidBody('#fff')}<path d="M84 146l16 24 16-24" fill="none" ${L}/><path d="M78 150c-6 16-4 30 8 34" fill="none" stroke="${C.b}" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="184" r="6" fill="${C.b}" ${L}/><path d="M60 82c6-24 22-34 40-34s34 10 40 34" fill="none" ${L}/><rect x="90" y="50" width="20" height="20" rx="4" fill="#fff" ${L}/><path d="M100 54v12M94 60h12" stroke="${C.r}" stroke-width="4" stroke-linecap="round"/>${face(100,108,1)}`],
+ ['ทันตะ',`<path d="M58 60c0-20 14-30 28-26 8 2 10 6 14 6s6-4 14-6c14-4 28 6 28 26 0 26-8 40-12 70-3 20-8 34-16 34-9 0-8-30-14-30s-5 30-14 30c-8 0-13-14-16-34-4-30-12-44-12-70z" fill="#fff" ${L}/><path d="M150 110l26-40" stroke="${C.b}" stroke-width="8" stroke-linecap="round"/><rect x="168" y="56" width="18" height="14" rx="3" fill="#fff" ${L} transform="rotate(33 177 63)"/><path d="M150 34l6-10M164 42l10-4" stroke="${C.y}" stroke-width="4" stroke-linecap="round"/>${face(100,86,1)}`],
+ ['วิศวะ',`${kidBody(C.b)}<path d="M88 150v40M112 150v40" stroke="#fff" stroke-width="4"/><path d="M56 90c0-30 20-44 44-44s44 14 44 44z" fill="${C.y}" ${L}/><path d="M48 90h104" ${L}/><path d="M100 46v44" ${L}/><path d="M150 150l20 20m-8-28 12 12-6 6-12-12z" fill="#fff" ${L}/>${face(100,112,1)}`],
+ ['โปรแกรมเมอร์',`${kidBody('#1b1b1b')}<path d="M58 100c-2-32 18-52 42-52s44 20 42 52c-4-12-14-22-26-24-8 8-24 10-40 6-8 4-14 10-18 18z" fill="#1b1b1b" ${L}/><rect x="56" y="150" width="88" height="46" rx="6" fill="#fff" ${L}/><text x="100" y="181" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="${C.b}">&lt;/&gt;</text>${face(100,112,1)}`]
+];
+const bd=(c,x='')=>`<path d="M48 198c4-34 24-52 52-52s48 18 52 52" fill="${c}" ${L}/>${x}`,hd=`<circle cx="100" cy="100" r="42" fill="#fff" ${L}/>`,F=face(100,110,1);
+const HR={short:`<path d="M60 96c-4-28 16-44 40-44s44 14 40 42c-10-6-18-16-22-26-14 12-36 18-58 28z" fill="#1b1b1b" ${L}/>`,
+ bob:`<path d="M56 122c-8-44 12-70 44-70s52 26 44 70l-10 0c0-14-2-26-6-34-20 2-40-4-54-14-6 14-8 30-8 48z" fill="#1b1b1b" ${L}/>`,
+ buns:`<circle cx="62" cy="62" r="14" fill="#1b1b1b" ${L}/><circle cx="138" cy="62" r="14" fill="#1b1b1b" ${L}/><path d="M60 96c-4-28 16-44 40-44s44 14 40 42c-14-4-28-14-40-26-12 12-26 22-40 28z" fill="#1b1b1b" ${L}/>`};
+const lap=`<path d="M84 148l16 26 16-26" fill="none" ${L}/>`;
+const CH=[
+ ['doc','ส้มจี๊ด','หมอ',bd('#fff',lap+`<path d="M76 152c-6 16-4 28 8 32" fill="none" stroke="${C.b}" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="184" r="6" fill="${C.b}" ${L}/>`)+hd+HR.bob+`<circle cx="100" cy="64" r="10" fill="#dfe6ee" ${L}/>`+F],
+ ['nurse','ฟ้าใส','พยาบาล',bd('#ffd6e0',lap)+hd+HR.buns+`<path d="M72 64l4-20h48l4 20z" fill="#fff" ${L}/><path d="M100 48v12M94 54h12" stroke="${C.r}" stroke-width="4" stroke-linecap="round"/>`+F],
+ ['dent','ข้าวปั้น','ทันตะ',JOBS[1][1]],
+ ['eng','น้องหมวกแดง','วิศวะ',bd('#2b3a67',`<rect x="64" y="164" width="20" height="16" rx="2" fill="#2b3a67" ${L}/><rect x="116" y="164" width="20" height="16" rx="2" fill="#2b3a67" ${L}/><rect x="118" y="156" width="16" height="6" fill="${C.y}"/><path d="M100 148v50" stroke="#fff" stroke-width="3"/>`)+hd+HR.short+`<path d="M56 90c0-30 20-44 44-44s44 14 44 44z" fill="${C.y}" ${L}/><path d="M48 90h104M100 46v44" ${L}/>`+F],
+ ['dev','ลูกชิ้น','โปรแกรมเมอร์',JOBS[3][1]],
+ ['arch','ใบเตย','สถาปัตย์',bd('#d9d6cf')+hd+HR.short+`<path d="M62 74c4-22 30-30 56-22 14 4 24 10 22 18-24 0-54-2-78 4z" fill="${C.r}" ${L}/><circle cx="132" cy="52" r="4" fill="#1b1b1b"/><path d="M150 120v76M138 120h26" stroke="${C.b}" stroke-width="6" stroke-linecap="round"/>`+F],
+ ['comm','มะนาว','นิเทศ',bd(C.y)+hd+HR.bob+`<rect x="72" y="160" width="56" height="34" rx="6" fill="#1b1b1b"/><circle cx="100" cy="177" r="11" fill="#fff" ${L}/><circle cx="100" cy="177" r="4" fill="${C.b}"/><rect x="80" y="155" width="14" height="6" fill="#1b1b1b"/>`+F],
+ ['acc','ปุยนุ่น','บัญชี',bd('#fff',lap+`<path d="M100 166l-7 6 7 24 7-24z" fill="${C.b}" ${L}/>`)+hd+HR.short+`<circle cx="152" cy="150" r="16" fill="${C.y}" ${L}/><text x="152" y="157" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1b1b">฿</text>`+F],
+ ['law','ถั่วแดง','นิติ',bd('#1b1b1b',`<path d="M88 148l12 14 12-14" fill="#fff" ${L}/>`)+hd+HR.bob+`<path d="M150 130v40M134 136h32M134 136l-8 16h16zM166 136l-8 16h16z" fill="${C.y}" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/>`+F],
+ ['teach','แตงโม','ครู',bd(C.g)+hd+HR.bob+`<circle cx="86" cy="110" r="11" fill="none" ${L}/><circle cx="114" cy="110" r="11" fill="none" ${L}/><path d="M97 110h6" ${L}/><path d="M70 168h60v26H70z" fill="#fff" ${L}/><path d="M100 168v26" ${L}/>`+face(100,110,1).replace(/<circle[^>]*r="4"[^>]*\/>/g,'')],
+ ['vet','เต้าหู้','สัตวแพทย์',bd('#a9d3f5',`<circle cx="100" cy="176" r="7" fill="#fff"/><circle cx="88" cy="164" r="4" fill="#fff"/><circle cx="100" cy="160" r="4" fill="#fff"/><circle cx="112" cy="164" r="4" fill="#fff"/>`)+`<path d="M58 70c-14 6-18 30-8 40 6-8 10-20 12-30zM142 70c14 6 18 30 8 40-6-8-10-20-12-30z" fill="#b07a4f" ${L}/>`+hd+HR.short+F],
+ ['pilot','เมฆน้อย','นักบิน',bd('#1f2f5c',`<path d="M58 164h22M120 164h22" stroke="${C.y}" stroke-width="5"/>`+lap)+hd+HR.short+`<path d="M60 82c0-22 18-32 40-32s40 10 40 32z" fill="#1f2f5c" ${L}/><path d="M54 84h92" stroke="#1b1b1b" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="66" r="6" fill="${C.y}"/>`+F],
+ ['pharm','ลูกพีช','เภสัช',bd('#fff',lap)+hd+HR.buns+`<g transform="rotate(-35 152 160)"><rect x="136" y="148" width="34" height="24" rx="12" fill="${C.r}" ${L}/><path d="M153 148v24" ${L}/><path d="M154 150h4a10 10 0 0 1 0 20h-4z" fill="#fff"/></g>`+F],
+ ['art','ขนมปัง','ศิลปกรรม',bd(C.o,`<circle cx="76" cy="176" r="5" fill="${C.b}"/><circle cx="122" cy="184" r="4" fill="${C.y}"/>`)+hd+HR.bob+`<path d="M64 74c4-22 30-30 56-22 14 4 24 10 22 18-24 0-54-2-78 4z" fill="${C.b}" ${L}/><path d="M146 192l14-56" stroke="#b07a4f" stroke-width="6" stroke-linecap="round"/><path d="M156 138l6-14 4 16z" fill="${C.r}" ${L}/>`+F]
+];
+Object.keys(M).forEach(k=>delete M[k]);CH.forEach(c=>M[c[0]]={n:c[1],job:c[2],d:()=>c[3]});
+const doodle=(k,h=true,cls='')=>`<svg class="${cls}" viewBox="0 0 200 200" aria-label="${(M[k]||M.doc).n}">${(M[k]||M.doc).d(h)}</svg>`;
+const K='aantan-v3',pad=n=>String(n).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diff=(a,b)=>Math.round((pd(ds(b))-pd(ds(a)))/864e5);
+const TH=['อา','จ','อ','พ','พฤ','ศ','ส'],MO=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const nice=d=>TH[d.getDay()]+'. '+d.getDate()+' '+MO[d.getMonth()];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);const today=new Date(),T=ds(today);
+let st=null;try{st=JSON.parse(localStorage.getItem(K))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+let f={name:'',m:'doc',subs:['tgat','tpat3','math1','phy','chem'],hpd:3},modal=false,selD=T,calM=new Date(today.getFullYear(),today.getMonth(),1),say='',open={};
+let edit={},dv='week',dashOpen=false;
+let tm={len:1500,left:1500,run:false,iv:0};const fmt=s=>pad(Math.floor(s/60))+':'+pad(s%60);
+const hrs=x=>{const v=Math.round(x*10)/10;return(v%1?v.toFixed(1):v)+' ชม.'};
+function parts(){const o={},hide=new Set(st.hide||[]);st.subs.forEach(k=>{const tp=[...S[k].t.map((x,ti)=>({id:k+'|'+ti+'|0',s:k,name:x[0],part:'',h:x[1]})).filter(p=>!hide.has(p.id)),...((st.custom||{})[k]||[]).map(c=>({id:c.id,s:k,name:c.n,part:'เพิ่มเอง',h:c.h,cu:1}))],a=[];let s0=0,qn=0;
+ tp.forEach((x,i)=>{a.push(x);if((i+1)%4==0||i==tp.length-1){qn++;a.push({id:k+'|q|'+qn,s:k,name:`ตะลุยโจทย์ ชุด ${qn}`,part:s0==i?tp[s0].name:`${tp[s0].name} ถึง ${x.name}`,h:2,q:1});s0=i+1}});
+ for(let i=0;i<2;i++)a.push({id:k+'|m|'+i,s:k,name:`ข้อสอบเก่า/ข้อสอบจำลอง ชุด ${i+1}`,part:'จับเวลาเหมือนจริง',h:3,mock:1});o[k]=a});return o}
+function plan(){const P=parts(),all=st.subs.flatMap(k=>P[k]),byId=Object.fromEntries(all.map(p=>[p.id,p]));
+ const L={};st.subs.forEach(k=>L[k]=diff(today,pd(S[k].d)));const last=Math.max(0,...Object.values(L));
+ const up=st.subs.filter(k=>L[k]>=0).sort((a,b)=>L[a]-L[b]),left=up.length?L[up[0]]:-1;
+ const rvOf=k=>L[k]>21?7:L[k]>7?3:0;
+ const build=(from,ex)=>{const D=Array.from({length:Math.max(1,last+1)},()=>[]);let total=0;const Q={},DL={},MQ={};
+  st.subs.forEach(k=>{if(L[k]<=0)return;DL[k]=Math.max(from+1,L[k]-rvOf(k));Q[k]=P[k].filter(p=>!p.mock&&!st.done[p.id]&&!ex.has(p.id));MQ[k]=P[k].filter(p=>p.mock&&!st.done[p.id]&&!ex.has(p.id));total+=Q[k].concat(MQ[k]).reduce((a,p)=>a+p.h,0)});
+  const rem=k=>Q[k].reduce((a,p)=>a+p.h,0);
+  for(let d=from;d<D.length;d++){let load=0;
+   Object.keys(MQ).forEach(k=>{const ms=Math.min(DL[k],L[k]-1);if(MQ[k].length&&d>=ms&&d<L[k]&&((d-ms)%2==0||d==L[k]-1)){const n=d==L[k]-1?MQ[k].length:1;for(let i=0;i<n;i++){const p=MQ[k].shift();D[d].push(p);load+=p.h}}});
+   Object.keys(Q).forEach(k=>{if(Q[k].length&&d==DL[k]-1)while(Q[k].length){const p=Q[k].shift();D[d].push(p);load+=p.h}});
+   for(;;){const c=Object.keys(Q).filter(k=>Q[k].length&&d<DL[k]);if(!c.length)break;c.sort((x,y)=>rem(y)/(DL[y]-d)-rem(x)/(DL[x]-d));const k=c[0],h=Q[k][0].h;if(load>0&&load+h>st.hpd+.4)break;D[d].push(Q[k].shift());load+=h}}
+  return{D,total}};
+ if(!st.pick||st.pick.date!=T)st.pick={date:T,ids:[]};
+ const fz=st.pick.ids.map(id=>byId[id]).filter(Boolean),sug=build(0,new Set(st.pick.ids)).D[0].filter(p=>!st.done[p.id]),b=build(1,new Set([...st.pick.ids,...sug.map(p=>p.id)]));b.D[0]=fz;
+ const sched=b.D.map((items,d)=>{const date=ds(add(today,d));return{date,items,rev:st.subs.filter(k=>d<L[k]&&d>=L[k]-rvOf(k)&&L[k]>0),ex:st.subs.filter(k=>L[k]==d)}});
+ const peak=b.total/Math.max(1,last-7);
+ return{P,all,sched,left,L,up,peak,sug,total:b.total+sug.reduce((a,p)=>a+p.h,0)+fz.filter(p=>!st.done[p.id]).reduce((a,p)=>a+p.h,0)}}
+function streak(){const s=new Set(Object.values(st.done));let n=0,d=s.has(T)?today:add(today,-1);while(s.has(ds(d))){n++;d=add(d,-1)}return n}
+const secOn=d=>Object.values((st.time||{})[d]||{}).reduce((a,b)=>a+b,0);
+const dur=x=>{const h=Math.floor(x/3600),m=Math.round(x%3600/60);return h?`${h} ชม. ${m} นาที`:`${m} นาที`};
+function dash(pl){const ws=add(today,-((today.getDay()+6)%7)),ms=new Date(today.getFullYear(),today.getMonth(),1);
+ const days=dv=='day'?[today]:dv=='week'?Array.from({length:7},(_,i)=>add(ws,i)):Array.from({length:new Date(today.getFullYear(),today.getMonth()+1,0).getDate()},(_,i)=>add(ms,i));
+ const keys=days.map(ds),tot=keys.reduce((a,k)=>a+secOn(k),0),past=keys.filter(k=>k<=T).length||1,mx=Math.max(1,...keys.map(secOn));
+ const bs={};keys.forEach(k=>Object.entries((st.time||{})[k]||{}).forEach(([s2,v])=>bs[s2]=(bs[s2]||0)+v));const bmx=Math.max(1,...Object.values(bs));
+ const fin=pl.all.filter(p=>st.done[p.id]&&keys.includes(st.done[p.id])).sort((a,b)=>st.done[b.id].localeCompare(st.done[a.id]));
+ const rec=pl.all.filter(p=>st.done[p.id]).sort((a,b)=>st.done[b.id].localeCompare(st.done[a.id])).slice(0,8);
+ return`<details class="sec dash" id="dash" ${dashOpen?'open':''}><summary style="cursor:pointer;list-style:none;border-bottom:1px solid var(--line);padding:8px 0"><span class="hand" style="font-size:18px">${dashOpen?'▾':'▸'} สถิติการอ่าน</span> <small style="color:var(--soft)">วันนี้อ่านไป ${dur(secOn(T))}</small></summary><div class="sh" style="justify-content:flex-end;border:0;margin-top:8px"><div class="tabs">${[['day','วันนี้'],['week','สัปดาห์นี้'],['month','เดือนนี้']].map(x=>`<button class="${dv==x[0]?'on':''}" data-dv="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+ <div class="dtot">${dur(tot)}</div><div style="color:var(--soft);font-size:15px">${dv=='day'?`เป้าวันละ ${hrs(st.hpd)}`:`เฉลี่ยวันละ ${dur(tot/past)} · เป้าวันละ ${hrs(st.hpd)}`} · อ่านจบ ${fin.length} เรื่อง</div>
+ ${dv=='day'?'':`<div class="vbars">${days.map((d,i)=>{const v=secOn(keys[i]);return`<div class="${keys[i]==T?'td':''}" title="${nice(d)} ${dur(v)}">${v&&dv=='week'?`<span>${Math.round(v/60)}</span>`:''}<i style="height:${v?Math.max(6,v/mx*100):2}px;${v?'':'border-width:0;background:var(--line)'}"></i><span>${dv=='week'?TH[d.getDay()]:(d.getDate()%5==1||d.getDate()==days.length?d.getDate():'')}</span></div>`}).join('')}</div>${dv=='week'?'<div style="font-size:12px;color:var(--soft)">ตัวเลขบนแท่งคือนาที</div>':''}`}
+ <div class="dgrid"><div><h3 style="margin:0 0 4px;font-size:18px">แยกตามวิชา</h3>${Object.keys(bs).length?Object.entries(bs).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${S[k]?`<span class="dot" style="background:${S[k].c}"></span>${esc(S[k].n)}`:'ไม่ระบุวิชา'}</span><span class="bb"><i style="width:${v/bmx*100}%;background:${S[k]?S[k].c:'var(--soft)'}"></i></span><span style="white-space:nowrap">${dur(v)}</span></div>`).join(''):'<p class="foot">ยังไม่มีเวลาอ่านในช่วงนี้ ลองกดเริ่มจับเวลา หรือเพิ่มเวลาเองด้านล่าง</p>'}
+ <form id="mt" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px"><select id="mts" aria-label="วิชา">${st.subs.map(k=>`<option value="${k}" ${st.tsub==k?'selected':''}>${esc(S[k].n)}</option>`).join('')}</select><input type="number" id="mtm" min="1" max="600" placeholder="นาที" style="width:80px;padding:5px 8px;font-size:16px" aria-label="นาที"><button class="btn sm alt">+ เพิ่มเวลาที่อ่านเอง</button></form></div>
+ <div class="dl"><h3 style="margin:0 0 4px;font-size:18px">อ่านจบล่าสุด</h3>${rec.length?rec.map(p=>`<div><span class="dot" style="background:${S[p.s].c}"></span>${esc(p.name)} <small>${esc(S[p.s].n)} · ${nice(pd(st.done[p.id]))}</small></div>`).join(''):'<p class="foot">ยังไม่มี ติ๊กเรื่องที่อ่านจบได้เลย</p>'}</div></div></details>`}
+function on(pl,key){if(key==T){const fz=pl.sched[0].items,ids=new Set(fz.map(p=>p.id));return{items:[...fz,...pl.all.filter(p=>st.done[p.id]==T&&!ids.has(p.id))]}}if(key<T)return{items:pl.all.filter(p=>st.done[p.id]==key)};return pl.sched.find(x=>x.date==key)||null}
+const subPick=(sel,attr)=>[['tp','TGAT / TPAT'],['al','A-Level']].map(([g,t])=>`<div style="margin:6px 0 4px;font-size:14px;color:var(--soft)">${t}</div><div class="tags">${Object.entries(S).filter(([k,v])=>v.g==g).map(([k,v])=>`<button type="button" class="tg ${sel.includes(k)?'on':''}" ${attr}="${k}">${v.n} <small style="opacity:.7">${pd(v.d).getDate()} ${MO[pd(v.d).getMonth()].slice(0,3)}.</small></button>`).join('')}</div>`).join('');
+const dleft=n=>n==0?'วันนี้!':n==1?'พรุ่งนี้!':'อีก '+n+' วัน';
+const row=(p,mode)=>{const sub=mode=='all',pk=st.pick&&st.pick.ids.includes(p.id),dn=st.done[p.id];
+ const act=mode=='edit'?(p.q||p.mock?'<span></span>':`<button class="add" data-del="${esc(p.id)}">ลบ</button>`):mode=='today'&&!dn&&pk?`<button class="add" data-rm="${esc(p.id)}" aria-label="เอาออกจากวันนี้">×</button>`:mode!='today'&&!dn&&!pk?`<button class="add" data-add="${esc(p.id)}">+ วันนี้</button>`:mode=='all'&&pk&&!dn?'<span class="h">วันนี้</span>':'<span></span>';
+ return`<label class="todo ${dn?'done':''}"><input type="checkbox" data-id="${esc(p.id)}" ${dn?'checked':''}><span class="t">${sub?'':`<span class="dot" style="background:${S[p.s].c}"></span>`}${esc(p.name)}${p.q?'<span class="qt">โจทย์</span>':p.mock?'<span class="qt" style="color:var(--r)">จับเวลา</span>':''}<small>${sub?'':esc(S[p.s].n)+(p.part?' · ':'')}${esc(p.part)}</small></span><span class="h">≈ ${hrs(p.h)}</span>${act}</label>`};
+function login(){return`<div class="wrap"><div class="bar"><div class="logo">studybloom<span>.</span></div><button class="btn sm alt" data-help style="margin-left:auto">วิธีใช้</button></div>
+ <section class="login"><div><h1>อ่านให้ทัน<br>ก่อนวันสอบ</h1><p class="lead">บอกว่าสอบอะไร วันไหน อ่านได้วันละกี่ชั่วโมง แล้วติ๊กทีละเรื่องไปจนถึงวันสอบ อ่านไม่ทันวันไหน เรื่องที่ค้างจะเลื่อนไปวันถัดไปเอง</p>
+ <h2 style="font-size:22px;margin:0 0 6px">เลือกตัวละครของเธอ</h2><div class="crew">${Object.entries(M).map(([k,v])=>`<button type="button" data-m="${k}" class="${f.m==k?'wob':''}" style="border:2px solid ${f.m==k?'var(--ink)':'transparent'};background:${f.m==k?'var(--paper)':'none'};border-radius:18px;padding:4px 6px;cursor:pointer;font:600 15px Mali;text-align:center">${doodle(k)}<div>${v.n}</div></button>`).join('')}</div></div>
+ <form class="form" id="lf"><label class="l" for="nm">ชื่อเล่น</label><input type="text" id="nm" maxlength="20" placeholder="เช่น มายด์" value="${esc(f.name)}" required>
+ <label class="l">สอบอะไรบ้าง</label><div style="font-size:13px;color:var(--soft)">วันสอบใส่ให้เองตามปฏิทิน TCAS70 ของ mytcas</div>${subPick(f.subs,'data-s')}
+ <label class="l" for="hp">อ่านวันละ (ชม.)</label><input type="number" id="hp" min="0.5" max="12" step="0.5" value="${f.hpd}" style="max-width:160px">
+ <div style="display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap"><button class="btn">เริ่มเลย</button><button type="button" class="link" data-demo>ขอดูตัวอย่างก่อน</button></div></form></section>
+ <p class="foot">ต้นแบบ · ข้อมูลเก็บไว้ในเครื่องนี้ · วันสอบอ้างอิงปฏิทิน TCAS70 · หัวข้อในแต่ละวิชาเป็นร่าง เช็กประกาศจริงที่ mytcas.com</p></div>`}
+function app(){const pl=plan(),{all,sched,left,total,L,up,peak}=pl,dn=all.filter(p=>st.done[p.id]).length,pct=all.length?Math.round(dn/all.length*100):0;
+ const td=on(pl,T).items,tdLeft=td.filter(p=>!st.done[p.id]),tdH=td.reduce((a,p)=>a+p.h,0),tdLeftH=tdLeft.reduce((a,p)=>a+p.h,0),allDone=td.length&&!tdLeft.length;
+ const remH=all.filter(p=>!st.done[p.id]).reduce((a,p)=>a+p.h,0);
+ const msg=say||(!td.length&&left>=0?'วันนี้จะอ่านอะไรดี เลือกจากที่แนะนำไว้ด้านล่างได้เลย':allDone?'วันนี้ครบแล้ว เก่งมาก ไปพักได้!':left==0?'วันนี้สอบ สู้ๆ นะ!':left<0?'สอบครบแล้ว เก่งมาก!':`วันนี้อ่าน <b>${hrs(tdH)}</b> เหลืออีก <b>${tdLeft.length} เรื่อง</b>${tdLeft.length?` (${hrs(tdLeftH)})`:''}`);
+ const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),start=add(first,-((first.getDay()+6)%7)),planned=new Set(sched.filter(d=>d.items.length||d.rev.length).map(d=>d.date)),exDays=new Set(st.subs.map(k=>S[k].d));
+ const exGroups={};up.forEach(k=>(exGroups[S[k].d]=exGroups[S[k].d]||[]).push(k));
+ const alerts=[...up.filter(k=>L[k]<=7||[100,60,30,14].includes(L[k])).map(k=>`สอบ ${S[k].n} ${dleft(L[k])}`),...KD.filter(x=>x[0]<=ds(add(today,14))&&x[1]>=T).map(x=>x[0]<=T?`${x[2]} ทำได้ถึง ${nice(pd(x[1]))}`:`${x[2]} เริ่ม ${nice(pd(x[0]))} (${dleft(diff(today,pd(x[0])))})`)];
+ const sel=on(pl,selD);let [hh,mm]=(st.start||'17:00').split(':').map(Number),mins=hh*60+mm;
+ const selEx=st.subs.filter(k=>S[k].d==selD),selKD=KD.filter(x=>x[0]==selD||x[1]==selD);
+ const dayList=(selEx.length?`<p class="hand" style="font-size:18px;margin:6px 0">★ วันสอบ: ${selEx.map(k=>S[k].n).join(', ')}</p>`:'')+selKD.map(x=>`<p style="margin:4px 0">🔔 ${x[2]}${x[0]!=x[1]?(x[0]==selD?' (วันแรก)':' (วันสุดท้าย)'):''}</p>`).join('')+(!sel?'':sel.rev&&sel.rev.length&&!sel.items.length?`<p>ทบทวน + ทำข้อสอบเก่า: ${sel.rev.map(k=>S[k].n).join(', ')}</p>`:sel.items.length?'<div class="dayl">'+sel.items.map(p=>{const t=pad(Math.floor(mins/60)%24)+':'+pad(mins%60);mins+=Math.round(p.h*60)+10;return`<div><time>${t}</time><span><span class="dot" style="background:${S[p.s].c}"></span>${esc(p.name)} ${p.part?`<small style="color:var(--soft)">${p.part}</small>`:''}${st.done[p.id]?' ✓':''}</span></div>`}).join('')+'</div>':selEx.length||selKD.length?'':'<p class="foot">ไม่มีเรื่องในวันนี้</p>');
+ return`<div class="wrap"><div class="bar"><div class="logo">studybloom<span>.</span></div><button class="btn sm alt" data-help style="margin-left:auto">วิธีใช้</button><button class="me" data-set style="margin-left:4px">${doodle(st.m)}${esc(st.name)}</button></div>
+ <section class="hello"><div data-poke class="wob">${doodle(st.m,true)}</div><div><h1>${esc(st.name)}, ${msg.includes('<b>')?'':''}${msg.includes('<b>')?'มาอ่านกัน':'เย้'}</h1><p id="say">${msg}</p>
+ <div class="nums"><span><b>${Math.max(0,left)}</b>วันถึง${up.length?esc(S[up[0]].n):'สอบ'}</span><span><b>${pct}%</b>อ่านครบแล้ว</span><span><b>${Math.round(secOn(T)/60)}</b>นาทีที่อ่านวันนี้</span><span><b>${streak()}</b>วันติด</span></div></div></section>
+ <div class="cols"><div>
+ <section class="sec"><div class="sh"><h2>วันนี้ · ${nice(today)}</h2><span>${td.length-tdLeft.length}/${td.length} เรื่อง · ${hrs(tdH)}</span></div>
+ <div class="prog"><i style="width:${td.length?(td.length-tdLeft.length)/td.length*100:0}%"></i></div>
+ ${td.length?td.map(p=>row(p,'today')).join(''):'<p class="foot">ยังไม่ได้เลือก กด + วันนี้ จากที่แนะนำ หรือจากทุกเรื่องที่ต้องอ่านด้านล่าง</p>'}
+ ${pl.sug.filter(p=>!st.pick.ids.includes(p.id)).length?`<div class="sug"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b class="hand" style="font-size:17px">แนะนำสำหรับวันนี้</b><button class="link" data-addall>เพิ่มทั้งหมด</button></div>${pl.sug.filter(p=>!st.pick.ids.includes(p.id)).map(p=>row(p,'sug')).join('')}</div>`:''}</section>
+ <section class="sec"><div class="sh"><h2>ทุกเรื่องที่ต้องอ่าน</h2><span>เหลือ ${all.length-dn} จาก ${all.length} เรื่อง · <button class="link" data-set>เลือกวิชาสอบ</button></span></div>
+ ${st.subs.map(k=>{const ps=pl.P[k],n=ps.filter(p=>st.done[p.id]).length,rh=ps.filter(p=>!st.done[p.id]).reduce((a,p)=>a+p.h,0);return`<details class="sub" data-k="${k}" ${open[k]?'open':''}><summary><h3><span class="dot" style="background:${S[k].c}"></span>${S[k].n}</h3><span>เหลือ ${ps.length-n} เรื่อง · ${hrs(rh)} · สอบ ${nice(pd(S[k].d))}</span><div class="mini"><i style="width:${n/ps.length*100}%;background:${S[k].c}"></i></div></summary><div class="in">${ps.map(p=>row(p,edit[k]?'edit':'all')).join('')}<div class="subtools"><form class="addf" data-k="${k}"><input name="n" placeholder="เพิ่มเรื่องหรือบทเอง เช่น บทที่ 3 จากสถาบัน" maxlength="60" aria-label="ชื่อเรื่อง"><input name="h" type="number" min="0.5" max="30" step="0.5" value="2" aria-label="ชั่วโมง"><span style="font-size:14px">ชม.</span><button class="btn sm">เพิ่ม</button></form><button class="link" data-edit="${k}">${edit[k]?'เสร็จแล้ว':'ลบหรือซ่อนเรื่อง'}</button>${(st.hide||[]).some(x=>x.startsWith(k+'|'))?`<button class="link" data-unhide="${k}">เอาเรื่องที่ซ่อนกลับมา</button>`:''}</div></div></details>`}).join('')}
+ <p class="foot" style="margin-top:10px">ติ๊กเรื่องที่อ่านล่วงหน้าไปแล้วได้เลย แผนวันถัดไปจะคำนวณใหม่ให้เอง${peak>st.hpd+.05?` · ตอนนี้ต้องอ่านเฉลี่ยวันละ ${hrs(peak)} ถึงจะทัน ลองเพิ่มชั่วโมงต่อวันในตั้งค่า`:''}</p></section>${dash(pl)}</div>
+ <aside class="side">${alerts.length?`<section class="sec"><div class="sh"><h3 style="margin:0;font-size:19px">🔔 แจ้งเตือน</h3></div>${alerts.map(a=>`<div style="padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px">${esc(a)}</div>`).join('')}</section>`:''}
+ <section class="sec"><div class="sh"><h3 style="margin:0;font-size:19px">นับถอยหลัง</h3></div>${Object.entries(exGroups).map(([d,ks])=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer" data-day="${d}"><div><div style="font-size:15px">${ks.map(k=>`<span class="dot" style="background:${S[k].c}"></span>${esc(S[k].n)}`).join('<br>')}</div><small style="color:var(--soft)">${nice(pd(d))}</small></div><b class="hand" style="font-size:22px;white-space:nowrap">${L[ks[0]]}<small style="font-size:13px"> วัน</small></b></div>`).join('')||'<p class="foot">ไม่มีสนามสอบที่รออยู่</p>'}</section>
+ <section class="cal"><div class="calh"><button data-cm="-1" aria-label="เดือนก่อน">‹</button><h3 style="margin:0;font-size:20px">${MO[m]} ${y+543}</h3><button data-cm="1" aria-label="เดือนถัดไป">›</button></div>
+ <div class="cg">${['จ','อ','พ','พฤ','ศ','ส','อา'].map(d=>`<b>${d}</b>`).join('')}${Array.from({length:42},(_,i)=>{const d=add(start,i),k=ds(d);return`<button class="${d.getMonth()!=m?'dim':''} ${k==T?'td':''} ${exDays.has(k)?'ex':''} ${k==selD&&k!=T?'sel':''} ${planned.has(k)?'plan':''}" data-day="${k}">${d.getDate()}</button>`}).join('')}</div></section>
+ <section class="sec"><div class="sh"><h3 style="margin:0;font-size:19px">${selD==T?'ตารางวันนี้':nice(pd(selD))}</h3>${selD!=T?`<button class="btn sm alt" data-day="${T}">วันนี้</button>`:`<label style="font-size:14px;display:flex;align-items:center;gap:4px">เริ่ม<input type="time" id="qst" value="${esc(st.start||'17:00')}" style="width:auto;padding:2px 6px;font-size:15px"></label>`}</div>${dayList}</section>
+ <section class="sec"><div class="sh"><h3 style="margin:0;font-size:19px">จับเวลา</h3><span>ครบ ${st.focus||0} รอบ</span></div>
+ <div class="tmr"><span class="clk" id="clk">${fmt(tm.left)}</span><button class="btn sm" data-t="go">${tm.run?'หยุด':'เริ่ม'}</button><button class="btn sm alt" data-t="reset">↺</button></div>
+ <div class="modes">${[[1500,'25 นาที'],[3000,'50 นาที'],[300,'พัก 5']].map(x=>`<button class="${tm.len==x[0]?'on':''}" data-len="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><select id="tsub" aria-label="อ่านวิชาอะไรอยู่">${st.subs.map(k=>`<option value="${k}" ${st.tsub==k?'selected':''}>อ่าน ${esc(S[k].n)}</option>`).join('')}</select><select id="tmenu" aria-label="เมนู">${[['rand','สุ่มเมนู 🎲'],...Object.entries(MENU).map(([k,v])=>[k,v.n+' '+v.e])].map(x=>`<option value="${x[0]}" ${(st.menu||'rand')==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+ <form id="cf" style="display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap"><label for="cmin" style="font-size:14px">ตั้งเอง</label><input type="number" id="cmin" min="1" max="240" value="${[1500,3000,300].includes(tm.len)?'':tm.len/60}" placeholder="นาที" style="width:90px;padding:4px 8px;font-size:16px"><span style="font-size:14px">นาที</span><button class="btn sm">ตั้งเวลา</button></form></section></aside></div>
+ <p class="foot">ต้นแบบ · ข้อมูลเก็บไว้ในเครื่องนี้ · รายการเรื่องเป็นร่างตัวอย่าง</p></div>
+ ${modal?`<div class="modal" data-x><div><div class="sh"><h2>ตั้งค่า</h2><button class="btn sm alt" data-x>ปิด</button></div>
+ <label class="l" for="sn">ชื่อ</label><input type="text" id="sn" value="${esc(st.name)}" maxlength="20">
+ <label class="l">ตัวละครของฉัน</label><div class="pick">${Object.entries(M).map(([k,v])=>`<button class="${st.m==k?'on':''}" data-sm="${k}">${doodle(k,st.m==k)}${v.n}</button>`).join('')}</div>
+ <label class="l">สอบอะไรบ้าง</label>${subPick(st.subs,'data-ss')}
+ <div class="f2"><div><label class="l" for="sh">อ่านวันละ (ชม.)</label><input type="number" id="sh" min="0.5" max="12" step="0.5" value="${st.hpd}"></div><div><label class="l" for="sst">เริ่มอ่านกี่โมง</label><input type="time" id="sst" value="${st.start||'17:00'}"></div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px"><button class="btn alt" data-out>ออกจากระบบ</button><button class="btn" data-x>บันทึก</button></div></div></div>`:''}`}
+let help=false;
+const HELP=[['เลือกเองว่าวันนี้อ่านอะไร','กด + วันนี้ จากกล่องแนะนำ หรือจากทุกเรื่องที่ต้องอ่าน กด × เพื่อเอาออก'],
+ ['ติ๊กเมื่ออ่านจบ','อ่านจบเรื่องไหนก็ติ๊กเลย แถบเหลืองจะขยับ ติ๊กครบทุกเรื่องของวันนี้จะมีพลุ'],
+ ['เพิ่มเรื่องเองได้','เปิดวิชาในทุกเรื่องที่ต้องอ่าน แล้วพิมพ์ชื่อบทหรือเรื่องจากสถาบันที่เรียน ใส่ชั่วโมงโดยประมาณ แล้วกดเพิ่ม เรื่องที่ไม่อยากได้กดลบหรือซ่อนได้'],
+ ['ดูสถิติการอ่าน','ด้านล่างสุดสรุปเวลาที่อ่านเป็นวัน สัปดาห์ เดือน แยกตามวิชา และเรื่องที่อ่านจบแล้ว เวลาจากการจับเวลาจะเก็บให้เอง หรือเพิ่มเวลาเองก็ได้'],
+ ['มีวันทำโจทย์ให้แล้ว','ทุก 4 เรื่องจะมีชุดตะลุยโจทย์ และช่วงก่อนสอบจะมีข้อสอบเก่าแบบจับเวลา 2 ชุด'],
+ ['อ่านล่วงหน้าได้','ไปติ๊กใน “ทุกเรื่องที่ต้องอ่าน” ได้เลย แผนวันถัดไปจะคิดใหม่ให้'],
+ ['เลือกวิชาสอบ','กดชื่อมุมขวาบน หรือ “เลือกวิชาสอบ” ในหัวข้อทุกเรื่องที่ต้องอ่าน วันสอบใส่ให้เองตามปฏิทิน TCAS70 แต่ละวิชาจะอ่านจบก่อนวันสอบของมัน แล้วเว้นไว้ทบทวน'],
+ ['นับถอยหลังและแจ้งเตือน','ด้านขวาบอกว่าแต่ละสนามเหลือกี่วัน พอใกล้สอบ หรือใกล้วันสมัครสอบและพิมพ์บัตรที่นั่งสอบ จะขึ้นในกล่องแจ้งเตือน'],
+ ['ดูแผนวันอื่น','กดวันในปฏิทิน จะเห็นว่าวันนั้นอ่านอะไร ตอนกี่โมง วันสีเหลืองคือวันสอบ จุดฟ้าคือวันที่มีแผน'],
+ ['จับเวลาโฟกัส','เลือก 25 หรือ 50 นาที แล้วกดเริ่ม เลือกวิชาที่อ่านกับเมนูอาหารได้ ตัวละครจะไปทำอาหารให้ อ่านครบเวลาก็ได้กินพอดี'],
+ ['ตั้งค่า','กดชื่อมุมขวาบน เปลี่ยนตัวละคร วิชา ชั่วโมงต่อวัน หรือเวลาเริ่มอ่านได้ จิ้มตัวละครข้างคำทักทายจะได้กำลังใจ']];
+const helpHtml=()=>`<div class="modal" data-hx><div><div class="sh"><h2>วิธีใช้ studybloom</h2><button class="btn sm alt" data-hx>ปิด</button></div>${HELP.map((h,i)=>`<div style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)"><span class="hand" style="width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:${[C.y,C.b,C.r][i%3]};color:${i%3==0?'#1b1b1b':'#fff'}">${i+1}</span><div><b class="hand" style="font-size:17px">${h[0]}</b><div style="font-size:15px">${h[1]}</div></div></div>`).join('')}<button class="btn" data-hx style="width:100%;margin-top:16px">เข้าใจแล้ว เริ่มเลย!</button></div></div>`;
+const HAT=`<g><rect x="70" y="34" width="60" height="22" rx="4" fill="#fff" ${L}/><circle cx="78" cy="28" r="14" fill="#fff" ${L}/><circle cx="100" cy="20" r="16" fill="#fff" ${L}/><circle cx="122" cy="28" r="14" fill="#fff" ${L}/><rect x="72" y="30" width="56" height="20" fill="#fff"/></g>`;
+const charAt=(k,x,flip)=>`<g class="bob"><svg x="${x}" y="78" width="200" height="200" viewBox="0 0 200 200"><g ${flip?'transform="translate(200,0) scale(-1,1)"':''}>${(M[k]||M.doc).d(1)}${HAT}</g></svg></g>`;
+function stack(pr){const n=Math.round(pr*8);let g='';for(let i=0;i<n;i++)g+=`<ellipse cx="420" cy="${262-i*10}" rx="44" ry="10" fill="${i%2?'#f0b765':'#e8a24f'}" ${L}/>`;if(pr>=1)g+=`<path d="M392 ${258-n*10}q28 -14 56 0q-6 18-12 6q-8 14-14 0q-8 16-14 2q-8 10-16-8z" fill="#9b4f1c" ${L}/><rect x="410" y="${244-n*10}" width="20" height="12" rx="3" fill="#ffe27a" ${L}/>`;return g}
+const egg=(x,y)=>`<path d="M${x-22} ${y}q2-12 18-10 10-8 22 0 12 2 8 12-6 8-24 6-26 2-24-8z" fill="#fff" ${L}/><circle cx="${x}" cy="${y-3}" r="7" fill="#f5b700" ${L}/>`;
+const cookie=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#d9a066" ${L}/><circle cx="${x-4}" cy="${y-3}" r="2" fill="#4a2a14"/><circle cx="${x+4}" cy="${y+2}" r="2" fill="#4a2a14"/>`;
+const donut=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="38" ry="11" fill="#d99a5b" ${L}/><ellipse cx="${x}" cy="${y-3}" rx="30" ry="7" fill="#f49ac1"/><ellipse cx="${x}" cy="${y-3}" rx="9" ry="3" fill="#fff6e8" ${L}/>`;
+const MENU={pancake:{n:'แพนเค้ก',e:'🥞',pan:`<ellipse class="flip" cx="262" cy="214" rx="30" ry="8" fill="#e8a24f" ${L}/>`,plate:stack},
+ egg:{n:'ไข่ดาว',e:'🍳',pan:`<g class="flip">${egg(262,214)}</g>`,plate:pr=>[[392,262],[446,262],[404,246],[438,244]].slice(0,Math.round(pr*4)).map(q=>egg(q[0],q[1])).join('')},
+ cookie:{n:'คุกกี้',e:'🍪',pan:`<g class="flip">${cookie(262,212)}</g>`,plate:pr=>{let g='',n=Math.round(pr*10),r=[[4,258],[3,236],[2,214],[1,192]],c=0;r.forEach(([m,y])=>{for(let i=0;i<m;i++)if(c++<n)g+=cookie(420-(m-1)*12+i*24,y)});return g}},
+ rice:{n:'ข้าวผัด',e:'🍚',pan:`<g class="flip"><ellipse cx="262" cy="214" rx="26" ry="7" fill="#f3d27a" ${L}/><circle cx="252" cy="211" r="3" fill="${C.g}"/><circle cx="270" cy="212" r="3" fill="${C.r}"/></g>`,plate:pr=>`${pr>0?`<path d="M374 238q46 ${-pr*50} 92 0z" fill="#f3d27a" ${L}/><circle cx="402" cy="${236-pr*12}" r="3" fill="${C.g}"/><circle cx="436" cy="${236-pr*14}" r="3" fill="${C.r}"/>`:''}<path d="M368 238h104q-4 34-52 36-48-2-52-36z" fill="#fff" ${L}/>${pr>=1?egg(420,214)+`<ellipse cx="462" cy="228" rx="9" ry="5" fill="#8fd18a" ${L}/>`:''}`},
+ tea:{n:'ชาไทย',e:'🧋',pan:`<rect class="flip" x="250" y="202" width="22" height="20" rx="4" fill="#dff1ff" ${L}/>`,plate:pr=>{const y=272-pr*82,lx=398+(y-186)*6/86,rx=442-(y-186)*6/86;return`${pr>0?`<path d="M${lx} ${y}H${rx}L436 272H404Z" fill="#e8893a"/>`:''}${pr>=1?`<path d="M399 190h42l-1 10h-40z" fill="#fff8ee"/><path d="M430 196l14-40" stroke="${C.r}" stroke-width="6" stroke-linecap="round"/>`:''}<path d="M398 186h44l-6 86h-32z" fill="none" ${L}/>`}},
+ donut:{n:'โดนัท',e:'🍩',pan:`<g class="flip"><ellipse cx="262" cy="212" rx="22" ry="7" fill="#d99a5b" ${L}/><ellipse cx="262" cy="211" rx="7" ry="2.5" fill="#fff6e8"/></g>`,plate:pr=>Array.from({length:Math.round(pr*5)},(_,i)=>donut(420,262-i*14)).join('')}};
+const spark=`<path d="M486 170l6-12M500 188l12-4M354 176l-10-8M360 150l-4-12" stroke="${C.y}" stroke-width="5" stroke-linecap="round"/>`;
+const plateOf=pr=>(MENU[tm.menu]||MENU.pancake).plate(pr)+(pr>=1?spark:'');
+function focusHtml(){const mn=MENU[tm.menu]||MENU.pancake,pr=tm.fin?1:1-tm.left/tm.len,keys=Object.keys(M),h2=keys[(keys.indexOf(st.m)+5)%keys.length],brk=tm.len==300;
+ return`<div class="focus ${tm.run||tm.fin?'':'paused'}"><svg class="scene" viewBox="0 0 640 320" aria-label="ตัวละครกำลังทำ${mn.n}">
+ <path d="M0 40h640M0 90h640M0 140h640M0 190h640M90 0v240M200 0v240M310 0v240M420 0v240M530 0v240" stroke="#f1e2c8" stroke-width="2"/>
+ <rect x="0" y="276" width="640" height="44" fill="#e9d2a8" stroke="#1b1b1b" stroke-width="4"/>
+ ${charAt(st.m,0,0)}
+ <rect x="198" y="236" width="124" height="40" rx="6" fill="#1b1b1b"/><circle cx="226" cy="256" r="6" fill="${C.r}"/><circle cx="294" cy="256" r="6" fill="${C.r}"/>
+ <g class="steam" fill="none" stroke="#c9b9a3" stroke-width="4" stroke-linecap="round"><path d="M240 170q-8-12 0-24t0-24"/><path d="M262 164q-8-12 0-24t0-24"/><path d="M284 170q-8-12 0-24t0-24"/></g>
+ ${brk?'':(MENU[tm.menu]||MENU.pancake).pan}
+ <path d="M222 226h80a6 6 0 0 1-6 10h-68a6 6 0 0 1-6-10z" fill="#3b3b3b" ${L}/><path d="M302 230h40" ${L} stroke-width="8"/>
+ <ellipse cx="420" cy="272" rx="62" ry="10" fill="#fff" ${L}/><g id="stack">${plateOf(pr)}</g>
+ ${charAt(h2,440,1)}</svg>
+ <div class="big" id="fclk">${fmt(tm.fin?0:tm.left)}</div>
+ <p id="fmsg">${tm.fin?(brk?'พักพอแล้ว กลับไปอ่านต่อกัน!':`${mn.n}เสร็จแล้ว! อ่านจบรอบนี้แล้วด้วย ${mn.e}`):brk?`พักแป๊บ กิน${mn.n}กันก่อน`:`${esc((M[st.m]||M.doc).n)}กับ${esc(M[h2].n)}กำลังทำ${mn.n} อ่านครบเวลาเมื่อไหร่ ได้กินพอดี`}</p>
+ <div style="display:flex;gap:10px;margin-top:8px">${tm.fin?'<button class="btn" data-fx>เสร็จแล้ว</button>':`<button class="btn" data-t="go">${tm.run?'หยุดชั่วคราว':'ไปต่อ'}</button><button class="btn alt" data-fx>ย่อหน้าจอ</button>`}</div></div>`}
+function render(){$('root').innerHTML=(st?app():login())+(help?helpHtml():'')+(st&&tm.show?focusHtml():'')}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boom(){if(reduce)return;const c=document.createElement('canvas');c.className='confetti';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d'),P=Array.from({length:80},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-2,c:[C.r,C.b,C.y,C.k][Math.floor(Math.random()*4)]}));let n=0;(function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;x.fillStyle=p.c;x.fillRect(p.x,p.y,7,7)});if(++n<90)requestAnimationFrame(a);else c.remove()})()}
+function keepForm(){if($('nm')){f.name=$('nm').value;f.hpd=+$('hp').value||f.hpd}}
+function grab(){if($('sn')){st.name=$('sn').value.trim()||st.name;st.hpd=+$('sh').value||st.hpd;st.start=$('sst').value||st.start;st.day=null;save()}}
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.classList.contains('addf')){const k=e.target.dataset.k,n=e.target.elements.n.value.trim(),h=+e.target.elements.h.value||2;if(!n){e.target.elements.n.focus();return}st.custom=st.custom||{};(st.custom[k]=st.custom[k]||[]).push({id:k+'|c|'+Date.now().toString(36),n,h});open[k]=true;save();render();return}
+ if(e.target.id=='mt'){const v=Math.round(+$('mtm').value),k=$('mts').value;if(v>0&&v<=600){st.time=st.time||{};const dd=st.time[T]=st.time[T]||{};dd[k]=(dd[k]||0)+v*60;save();render()}else $('mtm').focus();return}if(e.target.id=='cf'){const v=Math.round(+$('cmin').value);if(v>=1&&v<=240){clearInterval(tm.iv);tm={len:v*60,left:v*60,run:false,iv:0};render()}else $('cmin').focus();return}keepForm();if(!f.name.trim()){$('nm').focus();return}if(!f.subs.length)return;st={name:f.name.trim(),m:f.m,subs:f.subs,hpd:f.hpd,start:'17:00',done:{}};save();help=true;render();boom()});
+document.addEventListener('toggle',e=>{if(e.target.id=='dash'&&dashOpen!=e.target.open){dashOpen=e.target.open;render();return}const k=e.target.dataset&&e.target.dataset.k;if(k)open[k]=e.target.open},true);
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);
+ if(c('[data-help]')){help=true;render();return}
+ if(t.matches('[data-hx]')){help=false;render();return}
+ const ad=c('[data-add]');if(ad){e.preventDefault();if(!st.pick.ids.includes(ad.dataset.add))st.pick.ids.push(ad.dataset.add);save();render();return}
+ const rm=c('[data-rm]');if(rm){e.preventDefault();st.pick.ids=st.pick.ids.filter(x=>x!=rm.dataset.rm);save();render();return}
+ if(c('[data-addall]')){plan().sug.forEach(p=>{if(!st.pick.ids.includes(p.id))st.pick.ids.push(p.id)});save();render();return}
+ const dl2=c('[data-del]');if(dl2){e.preventDefault();const id=dl2.dataset.del,k=id.split('|')[0];if(id.includes('|c|'))st.custom[k]=st.custom[k].filter(x=>x.id!=id);else{st.hide=st.hide||[];st.hide.push(id)}if(st.pick)st.pick.ids=st.pick.ids.filter(x=>x!=id);save();render();return}
+ const ed=c('[data-edit]');if(ed){edit[ed.dataset.edit]=!edit[ed.dataset.edit];open[ed.dataset.edit]=true;render();return}
+ const uh=c('[data-unhide]');if(uh){st.hide=(st.hide||[]).filter(x=>!x.startsWith(uh.dataset.unhide+'|'));save();render();return}
+ const dvb=c('[data-dv]');if(dvb){dv=dvb.dataset.dv;render();return}
+ if(c('[data-fx]')){tm.show=false;tm.fin=false;render();return}
+ if(c('[data-demo]')){st={name:'มายด์',m:f.m,subs:['tgat','tpat3','math1','phy','chem'],hpd:3,start:'17:00',done:{}};[['tgat|0|0',1],['math1|0|0',1],['phy|0|0',2],['chem|0|0',2],['tgat|1|0',3],['math1|1|0',3],['phy|1|0',4]].forEach(([k,a])=>st.done[k]=ds(add(today,-a)));save();render();return}
+ const m=c('[data-m]');if(m){keepForm();f.m=m.dataset.m;render();return}
+ const s=c('[data-s]');if(s){keepForm();const k=s.dataset.s;f.subs=f.subs.includes(k)?f.subs.filter(x=>x!=k):[...f.subs,k];render();return}
+ if(c('[data-poke]')){const l=['อ่านทีละนิด แต่อ่านทุกวันนะ','ดื่มน้ำด้วยน้า','เป็นกำลังใจให้อยู่ตรงนี้','เหนื่อยก็พักได้ ไม่ผิดนะ'];say=l[(l.indexOf(say)+1)%l.length];$('say').textContent=say;return}
+ const dy=c('[data-day]');if(dy){selD=dy.dataset.day;const d=pd(selD);calM=new Date(d.getFullYear(),d.getMonth(),1);render();return}
+ const cm=c('[data-cm]');if(cm){calM=new Date(calM.getFullYear(),calM.getMonth()+ +cm.dataset.cm,1);render();return}
+ if(c('[data-set]')){modal=true;render();return}
+ const sm=c('[data-sm]');if(sm){grab();st.m=sm.dataset.sm;save();render();return}
+ const ss=c('[data-ss]');if(ss){grab();const k=ss.dataset.ss,n=st.subs.includes(k)?st.subs.filter(x=>x!=k):[...st.subs,k];if(n.length){st.subs=n;st.day=null;save();render()}return}
+ const out=c('[data-out]');if(out){if(out.dataset.c){st=null;try{localStorage.removeItem(K)}catch(e){}modal=false;clearInterval(tm.iv);tm.run=false;render()}else{out.dataset.c=1;out.textContent='กดอีกครั้ง (ล้างข้อมูล)'}return}
+ if(t.matches('[data-x]')){grab();modal=false;render();return}
+ const ln=c('[data-len]');if(ln){clearInterval(tm.iv);tm={len:+ln.dataset.len,left:+ln.dataset.len,run:false,iv:0,menu:tm.menu};render();return}
+ const tt=c('[data-t]');if(tt){if(tt.dataset.t=='reset'){clearInterval(tm.iv);tm.run=false;tm.left=tm.len;render();return}
+  if(tm.run){clearInterval(tm.iv);tm.run=false;save();render();return}if(!tm.menu||tm.fin||tm.left==tm.len){const mk=Object.keys(MENU);tm.menu=st.menu&&MENU[st.menu]?st.menu:mk[Math.floor(Math.random()*mk.length)]}tm.run=true;tm.show=true;tm.fin=false;render();tm.iv=setInterval(()=>{tm.left--;const k=$('clk');if(k)k.textContent=fmt(tm.left);const fk=$('fclk');if(fk)fk.textContent=fmt(tm.left);const sk=$('stack');if(sk)sk.innerHTML=plateOf(1-tm.left/tm.len);if(tm.len!=300){st.time=st.time||{};const dd=st.time[ds(new Date())]=st.time[ds(new Date())]||{},sk2=st.tsub&&st.subs.includes(st.tsub)?st.tsub:st.subs[0];dd[sk2]=(dd[sk2]||0)+1;if(tm.left%15==0)save()}
+   if(tm.left<=0){clearInterval(tm.iv);tm.run=false;tm.left=tm.len;tm.fin=true;save();if(tm.len>300){st.focus=(st.focus||0)+1;save()}say=tm.len>300?'ครบรอบแล้ว! ลุกไปยืดเส้นหน่อย':'พักพอแล้ว ลุยต่อ!';render();boom()}},1000)}
+});
+document.addEventListener('change',e=>{if(e.target.id=='qst'){if(e.target.value){st.start=e.target.value;save();render()}return}if(e.target.id=='tsub'){st.tsub=e.target.value;save();return}if(e.target.id=='tmenu'){st.menu=e.target.value;tm.menu=MENU[st.menu]?st.menu:tm.menu;save();return}const id=e.target.dataset.id;if(!id)return;const td=on(plan(),T).items;if(e.target.checked)st.done[id]=T;else delete st.done[id];save();say='';
+ if(e.target.checked&&td.length&&td.every(p=>st.done[p.id]))boom();render()});
+render();
+}
+</script>
+
+</body>
+</html>
